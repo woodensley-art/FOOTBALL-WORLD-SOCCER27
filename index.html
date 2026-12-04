@@ -450,6 +450,11 @@ document.querySelectorAll('[data-mode]').forEach(button => {
   button.addEventListener('click', () => {
     const mode = button.dataset.mode;
 
+    if (mode === 'Carrière') {
+      window.location.href = 'career.html';
+      return;
+    }
+
     if (mode === 'Match amical') {
       window.location.href = 'match.html';
       return;
@@ -457,8 +462,7 @@ document.querySelectorAll('[data-mode]').forEach(button => {
 
     openDialog(
       mode,
-      'Le mode ' + mode +
-      ' sera développé prochainement dans FWS27.'
+      'Le mode ' + mode + ' sera développé prochainement.'
     );
   });
 });
