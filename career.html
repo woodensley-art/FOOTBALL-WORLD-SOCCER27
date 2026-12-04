@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a13"><title>FWS27 — Carrière mondiale</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#071a13,#14502f);color:#fff;font-family:Arial,sans-serif}
+header{padding:14px 5%;background:#06120dee;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}.brand{font-weight:900;color:#e7bd4c}
+main{max-width:1100px;margin:auto;padding:20px 14px 50px}.hero,.panel{background:#0a2118;border:1px solid #ffffff2b;border-radius:15px;padding:18px;margin-bottom:15px}.hero{background:linear-gradient(110deg,#12613a,#0a2118)}
+h1{font-size:clamp(27px,5vw,42px);margin:10px 0}.muted{color:#c4d9cb}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+label{display:block;margin:12px 0 6px;color:#c4d9cb;font-size:13px}select,input{width:100%;padding:12px;border-radius:9px;background:#123725;color:white;border:1px solid #ffffff55;font-size:15px}
+.btn{padding:11px 14px;border:0;border-radius:9px;background:#e7bd4c;color:#142016;font-weight:900;cursor:pointer;margin:5px 5px 5px 0}.btn.alt{background:#ffffff1c;color:white;border:1px solid #ffffff55}.pill{display:inline-block;background:#e7bd4c;color:#142016;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:900}
+.hidden{display:none!important}.comp{padding:10px;background:#ffffff0c;border:1px solid #ffffff22;border-radius:9px;margin:7px 0}.notice{background:#173c29;padding:11px;border-radius:9px;margin-top:10px;color:#dcebe1;font-size:13px}
+.stats{display:flex;gap:9px;flex-wrap:wrap}.stat{flex:1;min-width:100px;background:#ffffff10;padding:11px;border-radius:9px}.stat strong{display:block;font-size:25px;margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid #ffffff20}th{color:#e7bd4c}
+.roster{max-height:430px;overflow:auto}.roster table{min-width:390px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+button:disabled{opacity:.4;cursor:not-allowed}
+</style></head>
+<body>
+<header><div class="brand">⚽ FWS27 · CARRIÈRE MONDIALE</div><button class="btn alt" onclick="location.href='index.html'">← Menu</button></header>
+<main>
+<section class="hero"><span class="pill">CARRIÈRE CLUB · 15 SAISONS</span><h1>Choisis ton club dans le monde.</h1><p class="muted">Explore les grands championnats, sélectionne un club et consulte son effectif de départ.</p></section>
+<section id="setup" class="grid">
+ <div class="panel">
+  <h2>Créer ta carrière</h2>
+  <label for="continent">Région</label><select id="continent"></select>
+  <label for="league">Championnat</label><select id="league"></select>
+  <label for="club">Club</label><select id="club"></select>
+  <label for="difficulty">Difficulté</label><select id="difficulty"><option>Débutant</option><option selected>Normal</option><option>Expert</option></select>
+  <button class="btn" id="start">COMMENCER LA CARRIÈRE</button>
+  <div class="notice">Base de départ : clubs réels de grands championnats. Les effectifs affichés dans cette version sont des joueurs de démonstration générés pour tester le système, pas les listes officielles actuelles.</div>
+ </div>
+ <div class="panel"><h2>Compétitions de carrière</h2>
+  <div class="comp">🏆 Championnat national</div><div class="comp">⭐ Ligue des champions continentale</div><div class="comp">🥈 Europa League / compétitions régionales</div><div class="comp">🏅 Coupe nationale</div><div class="comp">🌍 Supercoupe</div>
+  <p class="muted">Les compétitions se débloqueront selon les résultats de ton club.</p>
+ </div>
+</section>
+<section id="dashboard" class="hidden">
+ <div class="panel"><span class="pill">CARRIÈRE EN COURS</span><h2 id="clubTitle"></h2><p class="muted" id="leagueTitle"></p><div class="stats"><div class="stat">SAISON<strong id="season">1 / 15</strong></div><div class="stat">POINTS<strong id="points">0</strong></div><div class="stat">MATCHS<strong id="played">0</strong></div><div class="stat">VICTOIRES<strong id="wins">0</strong></div></div></div>
+ <div class="two">
+  <div class="panel"><h2>Effectif du club</h2><p class="muted" id="rosterLabel"></p><div class="roster"><table><thead><tr><th>N°</th><th>Joueur</th><th>Poste</th><th>Note</th></tr></thead><tbody id="rosterBody"></tbody></table></div></div>
+  <div class="panel"><h2>Prochain match</h2><p id="nextMatch">—</p><button class="btn" id="play">JOUER LE MATCH</button><button class="btn alt" id="simulate">SIMULER</button><div id="message" class="notice">Joue ou simule les rencontres pour avancer.</div>
+   <h2 style="margin-top:22px">Classement provisoire</h2><table><thead><tr><th>#</th><th>Club</th><th>Pts</th></tr></thead><tbody id="ranking"></tbody></table>
+  </div>
+ </div>
+ <div class="panel"><h2>Progression sur 15 saisons</h2><p class="muted">Une saison comprend 10 matchs dans cette première version.</p><button class="btn alt" id="nextSeason">SAISON SUIVANTE</button><button class="btn alt" id="reset">RECOMMENCER</button><div class="notice" id="seasonMessage">Ta progression est sauvegardée dans ce navigateur.</div></div>
+</section>
+</main>
+<script>
+const DATA={
+"Europe":{
+"Angleterre — Premier League":["Arsenal","Aston Villa","Bournemouth","Brentford","Brighton","Chelsea","Crystal Palace","Everton","Fulham","Liverpool","Manchester City","Manchester United","Newcastle United","Nottingham Forest","Tottenham Hotspur","West Ham United","Wolverhampton Wanderers"],
+"Espagne — La Liga":["Athletic Club","Atlético Madrid","FC Barcelone","Real Madrid","Real Sociedad","Séville","Valence","Villarreal","Real Betis","Girona"],
+"France — Ligue 1":["Paris Saint-Germain","Olympique de Marseille","Olympique Lyonnais","AS Monaco","Lille","Nice","Lens","Rennes","Nantes","Strasbourg"],
+"Allemagne — Bundesliga":["Bayern Munich","Borussia Dortmund","Bayer Leverkusen","RB Leipzig","Eintracht Francfort","Stuttgart","Wolfsburg","Werder Brême","Hoffenheim"],
+"Italie — Serie A":["Inter Milan","AC Milan","Juventus","Napoli","AS Roma","Lazio","Atalanta","Fiorentina","Bologna","Torino"],
+"Portugal — Primeira Liga":["Benfica","FC Porto","Sporting CP","Braga","Vitória Guimarães"],
+"Pays-Bas — Eredivisie":["Ajax","PSV Eindhoven","Feyenoord","AZ Alkmaar","FC Twente"],
+"Turquie — Süper Lig":["Galatasaray","Fenerbahçe","Beşiktaş","Trabzonspor"]
+},
+"Amérique du Sud":{
+"Brésil — Série A":["Flamengo","Palmeiras","São Paulo","Corinthians","Santos","Fluminense","Botafogo","Grêmio","Internacional","Atlético Mineiro"],
+"Argentine — Primera División":["Boca Juniors","River Plate","Racing Club","Independiente","San Lorenzo","Estudiantes","Vélez Sarsfield"]
+},
+"Amérique du Nord":{
+"États-Unis — MLS":["Inter Miami","LA Galaxy","Los Angeles FC","New York City FC","New York Red Bulls","Seattle Sounders","Atlanta United","Austin FC"],
+"Mexique — Liga MX":["Club América","Chivas Guadalajara","Cruz Azul","Pumas UNAM","Tigres UANL","Monterrey","Pachuca"]
+},
+"Asie":{
+"Arabie saoudite — Saudi Pro League":["Al-Hilal","Al-Nassr","Al-Ittihad","Al-Ahli","Al-Ettifaq"],
+"Japon — J1 League":["Vissel Kobe","Kashima Antlers","Urawa Red Diamonds","Yokohama F. Marinos","Gamba Osaka"]
+},
+"Afrique":{
+"Égypte — Premier League":["Al Ahly","Zamalek","Pyramids FC","Ismaily"],
+"Maroc — Botola":["Wydad Casablanca","Raja Casablanca","AS FAR","RS Berkane"],
+"Afrique du Sud — Premiership":["Mamelodi Sundowns","Orlando Pirates","Kaizer Chiefs"]
+},
+"Haïti":{
+"Haïti — Ligue Haïtienne":["Violette AC","Racing Club Haïtien","Don Bosco FC","Tempête FC","Baltimore SC","FICA","Cavaly AS","Real Hope FA"]
+}
+};
+const $=id=>document.getElementById(id);let career=null;
+const rivals=["United Stars","Royal Athletic","City Rovers","Olympic FC","Sporting Club","Dynamo FC","Capital United","Coastal FC","Valley Athletic"];
+const firstNames=["Alex","Noah","Lucas","Ethan","Milan","Samuel","Daniel","Enzo","David","Gabriel","Nathan","Adam","Ryan","Leo","Yanis","Ibrahim","Mateo","Theo","Junior","Wilson","Kylian","Marco","Andre"];
+const lastNames=["Martin","Joseph","Pierre","Diallo","Silva","Costa","Moreau","Bernard","Lopez","Garcia","Mensah","Brown","Wilson","Rossi","Santos","Jean","Charles","Dubois","Mendes","Thomas","Laurent","Nunes"];
+const positions=["G","DD","DC","DC","DG","MDC","MC","MC","MOC","AD","BU","AG","BU","MC","DC","DD","DG","MDC","AD","AG","BU","MC","G"];
+function fillRegions(){ $('continent').innerHTML=Object.keys(DATA).map(x=>`<option>${x}</option>`).join('');fillLeagues()}
+function fillLeagues(){let region=$('continent').value;let leagues=Object.keys(DATA[region]);$('league').innerHTML=leagues.map(x=>`<option>${x}</option>`).join('');fillClubs()}
+function fillClubs(){let clubs=DATA[$('continent').value][$('league').value]||[];$('club').innerHTML=clubs.map(x=>`<option>${x}</option>`).join('')}
+$('continent').onchange=fillLeagues;$('league').onchange=fillClubs;
+function makeRoster(club){let seed=[...club].reduce((a,c)=>a+c.charCodeAt(0),0);let list=[];for(let i=0;i<23;i++){let f=firstNames[(seed+i*7)%firstNames.length],l=lastNames[(seed+i*11+3)%lastNames.length];list.push({num:i+1,name:f+" "+l,pos:positions[i],rating:65+((seed+i*13)%25)})}return list}
+function save(){localStorage.setItem('fws27WorldCareer',JSON.stringify(career))}
+function showRoster(){ $('rosterLabel').textContent='23 joueurs · effectif de démonstration';$('rosterBody').innerHTML=career.roster.map(p=>`<tr><td>${p.num}</td><td>${p.name}</td><td>${p.pos}</td><td>${p.rating}</td></tr>`).join('')}
+function render(){ $('season').textContent=career.season+' / 15';$('points').textContent=career.points;$('played').textContent=career.played;$('wins').textContent=career.wins;$('nextMatch').textContent=career.club+'  VS  '+rivals[career.played%rivals.length];let rows=[{n:career.club,p:career.points}];rivals.forEach((n,i)=>rows.push({n,p:Math.max(0,20-i*2+Math.floor(career.played*(i%3+1)/3))}));rows.sort((a,b)=>b.p-a.p);$('ranking').innerHTML=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.n}</td><td>${r.p}</td></tr>`).join('');$('play').disabled=$('simulate').disabled=career.played>=10;$('nextSeason').disabled=career.played<10||career.season>=15;if(career.played>=10)$('message').textContent='Saison terminée ! Tu peux passer à la saison suivante.'}
+function show(){ $('setup').classList.add('hidden');$('dashboard').classList.remove('hidden');$('clubTitle').textContent=career.club;$('leagueTitle').textContent=career.league+' · '+career.region+' · Difficulté '+career.difficulty;showRoster();render()}
+$('start').onclick=()=>{career={region:$('continent').value,league:$('league').value,club:$('club').value,difficulty:$('difficulty').value,season:1,played:0,wins:0,points:0,roster:makeRoster($('club').value)};save();show()};
+function match(){let chance=career.difficulty==='Débutant'?.58:career.difficulty==='Expert'?.36:.47;let r=Math.random(),result,pts;if(r<chance){result='Victoire !';pts=3;career.wins++}else if(r<chance+.25){result='Match nul.';pts=1}else{result='Défaite.';pts=0}career.points+=pts;career.played++;$('message').textContent=result+' Résultat enregistré.';save();render()}
+$('simulate').onclick=match;$('play').onclick=()=>location.href='match.html?career=1';$('nextSeason').onclick=()=>{if(career.played<10||career.season>=15)return;career.season++;career.played=0;career.points=0;career.wins=0;$('seasonMessage').textContent='Bienvenue dans la saison '+career.season+' !';save();render()};$('reset').onclick=()=>{if(confirm('Recommencer la carrière ?')){localStorage.removeItem('fws27WorldCareer');location.reload()}};
+fillRegions();try{let old=localStorage.getItem('fws27WorldCareer');if(old){career=JSON.parse(old);show()}}catch(e){}
+</script></body></html>
