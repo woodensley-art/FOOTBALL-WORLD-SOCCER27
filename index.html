@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>FOOTBALL WORLD SOCCER27</title>
+
+<style>
+:root {
+  --gold: #ffd45a;
+  --text: #f7fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  background:
+    linear-gradient(180deg, #071426bb, #061323ee),
+    radial-gradient(ellipse at center, #245b76, #061323);
+}
+
+.app {
+  width: min(1180px, 96vw);
+  margin: auto;
+  padding: 16px 0 24px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--gold);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-weight: 1000;
+  color: #061323;
+  background: linear-gradient(145deg,#ffe78a,#f39a22);
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(17px,2.3vw,27px);
+  margin: 0;
+}
+
+.subtitle {
+  color: #b8cce0;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 4px;
+}
+
+.wallet {
+  display: flex;
+  gap: 9px;
+}
+
+.currency {
+  background: #04101dcc;
+  border: 1px solid #46627b;
+  border-radius: 22px;
+  padding: 9px 13px;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 140px;
+  border: 1px solid #54748c;
+  border-radius: 18px;
+  padding: 17px 20px;
+  background: linear-gradient(100deg,#051425,#16475b);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.hero small {
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.hero h2 {
+  font-size: clamp(22px,4vw,39px);
+  margin: 8px 0 5px;
+}
+
+.hero p {
+  color: #c4d6e6;
+  font-size: 13px;
+}
+
+.hero-ball {
+  font-size: clamp(65px,10vw,110px);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 2px 10px;
+}
+
+.section-title h3 {
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.section-title span {
+  color: #a9bfd4;
+  font-size: 11px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 11px;
+}
+
+.tile {
+  position: relative;
+  min-height: 132px;
+  padding: 13px;
+  border: 1px solid #ffffff35;
+  border-radius: 14px;
+  overflow: hidden;
+  text-align: left;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 8px 18px #0005;
+  background: linear-gradient(135deg,var(--c1),var(--c2));
+  transition: transform .16s;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+}
+
+.tile:active {
+  transform: scale(.98);
+}
+
+.tile::after {
+  content: attr(data-art);
+  position: absolute;
+  right: 8px;
+  bottom: -15px;
+  font-size: 72px;
+  opacity: .23;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #06132355;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.tile h4 {
+  position: relative;
+  z-index: 1;
+  margin: 12px 0 5px;
+  font-size: 17px;
+  text-transform: uppercase;
+}
+
+.tile p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #f1f6fa;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.career {
+  --c1:#bd2535;
+  --c2:#6c1428;
+  grid-column: span 2;
+}
+
+.friendly {
+  --c1:#087eaa;
+  --c2:#124b82;
+}
+
+.scenario {
+  --c1:#087d70;
+  --c2:#124d62;
+}
+
+.team {
+  --c1:#7553b7;
+  --c2:#39266d;
+}
+
+.transfer {
+  --c1:#bd7620;
+  --c2:#754014;
+}
+
+.club {
+  --c1:#26734e;
+  --c2:#124b39;
+}
+
+.challenge {
+  --c1:#b44d27;
+  --c2:#702a25;
+}
+
+.training {
+  --c1:#26749b;
+  --c2:#164269;
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.notice {
+  color: #a9bfd4;
+  font-size: 10px;
+}
+
+.settings {
+  border: 1px solid #668098;
+  border-radius: 10px;
+  padding: 9px 13px;
+  color: white;
+  background: #102a43;
+  cursor: pointer;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  padding: 18px;
+  background: #020812d9;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog {
+  width: min(420px,95vw);
+  padding: 22px;
+  border: 1px solid #65829b;
+  border-radius: 17px;
+  background: #0c2036;
+}
+
+.dialog p {
+  color: #c0d1df;
+  line-height: 1.5;
+}
+
+.dialog button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--gold);
+  color: #152235;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+@media(max-width:720px) {
+  .app {
+    width: 94vw;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+  }
+
+  .tile {
+    min-height: 116px;
+  }
+
+  .career {
+    grid-column: span 2;
+  }
+
+  .currency {
+    padding: 7px 9px;
+    font-size: 11px;
+  }
+
+  .logo {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media(orientation:landscape) and (max-height:520px) {
+  .hero {
+    min-height: 88px;
+    padding: 9px 15px;
+  }
+
+  .tile {
+    min-height: 100px;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+<header>
+  <div class="brand">
+    <div class="logo">FWS<br>27</div>
+    <div>
+      <h1>FOOTBALL WORLD SOCCER27</h1>
+      <div class="subtitle">THE WORLD IS YOUR PITCH</div>
+    </div>
+  </div>
+
+  <div class="wallet">
+    <div class="currency">🪙 <b>2 500</b></div>
+    <div class="currency">💎 <b>120</b></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <small>BIENVENUE DANS FWS27</small>
+    <h2>À toi de jouer !</h2>
+    <p>Construis ton équipe et écris ton histoire.</p>
+  </div>
+  <div class="hero-ball">⚽</div>
+</section>
+
+<div class="section-title">
+  <h3>MODES DE JEU</h3>
+  <span>CHOISIS TON PARCOURS</span>
+</div>
+
+<section class="grid">
+
+<button class="tile career" data-mode="Carrière">
+  <span class="tag">MODE PRINCIPAL</span>
+  <h4>Carrière</h4>
+  <p>Construis ton club et mène-le au sommet.</p>
+</button>
+
+<button class="tile scenario" data-mode="Scénario">
+  <span class="tag">OBJECTIFS</span>
+  <h4>Scénario</h4>
+  <p>Relève des défis pendant les matchs.</p>
+</button>
+
+<button class="tile friendly" data-mode="Match amical">
+  <span class="tag">COUP D'ENVOI</span>
+  <h4>Match amical</h4>
+  <p>Joue un match sans pression.</p>
+</button>
+
+<button class="tile training" data-mode="Entraînement">
+  <span class="tag">PROGRESSION</span>
+  <h4>Entraînement</h4>
+  <p>Améliore tes gestes et tes tactiques.</p>
+</button>
+
+<button class="tile team" data-mode="Équipe">
+  <span class="tag">EFFECTIF</span>
+  <h4>Équipe</h4>
+  <p>Choisis tes titulaires et ta formation.</p>
+</button>
+
+<button class="tile transfer" data-mode="Transferts">
+  <span class="tag">MARCHÉ</span>
+  <h4>Transferts</h4>
+  <p>Prépare les arrivées et les départs.</p>
+</button>
+
+<button class="tile club" data-mode="Mon club">
+  <span class="tag">IDENTITÉ</span>
+  <h4>Mon club</h4>
+  <p>Personnalise ton club.</p>
+</button>
+
+<button class="tile challenge" data-mode="Défis">
+  <span class="tag">RÉCOMPENSES</span>
+  <h4>Défis</h4>
+  <p>Accomplis des objectifs spéciaux.</p>
+</button>
+
+</section>
+
+<div class="bottom">
+  <div class="notice">FWS27 • MENU PRINCIPAL</div>
+  <button class="settings" id="settingsBtn">⚙ Paramètres</button>
+</div>
+
+</main>
+
+<div class="overlay" id="overlay">
+  <div class="dialog">
+    <h2 id="dialogTitle">Mode de jeu</h2>
+    <p id="dialogText"></p>
+    <button id="closeBtn">Retour au menu</button>
+  </div>
+</div>
+
+<script>
+const overlay = document.getElementById('overlay');
+const dialogTitle = document.getElementById('dialogTitle');
+const dialogText = document.getElementById('dialogText');
+
+function openDialog(title, message) {
+  dialogTitle.textContent = title;
+  dialogText.textContent = message;
+  overlay.style.display = 'flex';
+}
+
+document.querySelectorAll('[data-mode]').forEach(button => {
+  button.addEventListener('click', () => {
+    const mode = button.dataset.mode;
+    openDialog(
+      mode,
+      'Le mode ' + mode + ' est sélectionné. Son contenu sera développé dans les prochaines versions de FWS27.'
+    );
+  });
+});
+
+document.getElementById('settingsBtn').addEventListener('click', () => {
+  openDialog(
+    'Paramètres',
+    'Les paramètres du jeu seront ajoutés : son, langue, commandes et qualité graphique.'
+  );
+});
+
+document.getElementById('closeBtn').addEventListener('click', () => {
+  overlay.style.display = 'none';
+});
+
+overlay.addEventListener('click', event => {
+  if (event.target === overlay) {
+    overlay.style.display = 'none';
+  }
+});
+</script>
+
+</body>
+</html>
