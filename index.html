@@ -449,9 +449,16 @@ function openDialog(title, message) {
 document.querySelectorAll('[data-mode]').forEach(button => {
   button.addEventListener('click', () => {
     const mode = button.dataset.mode;
+
+    if (mode === 'Match amical') {
+      window.location.href = 'match.html';
+      return;
+    }
+
     openDialog(
       mode,
-      'Le mode ' + mode + ' est sélectionné. Son contenu sera développé dans les prochaines versions de FWS27.'
+      'Le mode ' + mode +
+      ' sera développé prochainement dans FWS27.'
     );
   });
 });
